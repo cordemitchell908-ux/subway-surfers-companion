@@ -19,13 +19,10 @@ public sealed class StazLegacyMenu : Script
     private bool _superJump;
     private bool _sprintBoost;
     private bool _vehicleInvincible;
-    private bool _npcPanicOnGunfire;
-    private bool _cameraFeedback = true;
+    private bool _npcVoiceReactions = true;
     private int _weatherIndex;
     private int _vehicleIndex;
     private int _lastCrowdReaction;
-    private int _lastShotReaction;
-    private int _lastCameraFeedback;
 
     private readonly string[] _weatherNames =
     {
@@ -60,9 +57,8 @@ public sealed class StazLegacyMenu : Script
         "WORLD   /  SET NOON",
         "WORLD   /  SET MIDNIGHT",
         "NPC     /  CROWD FLEE REACTION",
-        "NPC     /  PANIC ON GUNFIRE",
+        "NPC     /  VOICE REACTIONS",
         "MONEY   /  SET STORY CASH TO MAX",
-        "FEEL    /  CAMERA FEEDBACK",
         "CLOSE MENU"
     };
 
@@ -118,28 +114,6 @@ public sealed class StazLegacyMenu : Script
         Function.Call(Hash.SET_RUN_SPRINT_MULTIPLIER_FOR_PLAYER,
             Game.Player.Handle, _sprintBoost ? 1.35f : 1.0f);
 
-        // Optional ambient crowd response. This is a non-graphic flee reaction.
-        if (_npcPanicOnGunfire && Function.Call<bool>(Hash.IS_PED_SHOOTING, player.Handle))
-        {
-            int now = Game.GameTime;
-            if (now - _lastShotReaction > 3000)
-            {
-                _lastShotReaction = now;
-                ReactNearbyPeds(player, 32.0f, 12, true);
-            }
-        }
-
-        // Subtle, game-only camera feedback while the player is firing.
-        if (_cameraFeedback && Function.Call<bool>(Hash.IS_PED_SHOOTING, player.Handle))
-        {
-            int now = Game.GameTime;
-            if (now - _lastCameraFeedback > 180)
-            {
-                _lastCameraFeedback = now;
-                Function.Call(Hash.SHAKE_GAMEPLAY_CAM, "SMALL_EXPLOSION_SHAKE", 0.035f);
-            }
-        }
-
         if (_menuOpen)
             DrawMenu();
     }
@@ -194,19 +168,13 @@ public sealed class StazLegacyMenu : Script
                 TriggerCrowdReaction(player);
                 break;
             case 11:
-                _npcPanicOnGunfire = !_npcPanicOnGunfire;
-                Notify("NPC panic on gunfire " + State(_npcPanicOnGunfire));
+                _npcVoiceReactions = !_npcVoiceReactions;
+                Notify("NPC voice reactions " + State(_npcVoiceReactions));
                 break;
             case 12:
                 SetMaximumStoryCash();
                 break;
             case 13:
-                _cameraFeedback = !_cameraFeedback;
-                if (!_cameraFeedback)
-                    Function.Call(Hash.STOP_GAMEPLAY_CAM_SHAKING, true);
-                Notify("Camera feedback " + State(_cameraFeedback));
-                break;
-            case 14:
                 _menuOpen = false;
                 break;
         }
@@ -282,7 +250,7 @@ public sealed class StazLegacyMenu : Script
         }
 
         _lastCrowdReaction = now;
-        int affected = ReactNearbyPeds(player, 20.0f, 12, true);
+        int affected = ReactNearbyPeds(player, 20.0f, 12, _npcVoiceReactions);
         Notify("Nearby NPCs reacted: " + affected);
     }
 
@@ -348,8 +316,7 @@ public sealed class StazLegacyMenu : Script
             if (i == 1) label += _superJump ? "  [ON]" : "  [OFF]";
             if (i == 2) label += _sprintBoost ? "  [ON]" : "  [OFF]";
             if (i == 6) label += _vehicleInvincible ? "  [ON]" : "  [OFF]";
-            if (i == 11) label += _npcPanicOnGunfire ? "  [ON]" : "  [OFF]";
-            if (i == 13) label += _cameraFeedback ? "  [ON]" : "  [OFF]";
+            if (i == 11) label += _npcVoiceReactions ? "  [ON]" : "  [OFF]";
 
             string prefix = i == _selected ? "> " : "  ";
             Color color = i == _selected
