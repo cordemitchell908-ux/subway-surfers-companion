@@ -59,6 +59,8 @@ public sealed class StazLegacyMenu : Script
         "NPC     /  CROWD FLEE REACTION",
         "NPC     /  VOICE REACTIONS",
         "MONEY   /  SET STORY CASH TO MAX",
+        "PLAYER  /  RESTORE HEALTH + ARMOR",
+        "PLAYER  /  CLEAR WANTED LEVEL",
         "CLOSE MENU"
     };
 
@@ -175,6 +177,15 @@ public sealed class StazLegacyMenu : Script
                 SetMaximumStoryCash();
                 break;
             case 13:
+                player.Health = player.MaxHealth;
+                player.Armor = 100;
+                Notify("Health and armor restored");
+                break;
+            case 14:
+                Function.Call(Hash.CLEAR_PLAYER_WANTED_LEVEL, Game.Player.Handle);
+                Notify("Wanted level cleared");
+                break;
+            case 15:
                 _menuOpen = false;
                 break;
         }
