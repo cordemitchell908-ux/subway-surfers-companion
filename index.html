@@ -3,141 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
 <title>Subway Surfers Save Companion</title>
 <style>
 :root{color-scheme:dark;--bg:#090d1c;--panel:#141b31;--line:#293654;--text:#eef3ff;--muted:#a7b4d1;--cyan:#43e5ff;--pink:#bd75ff;--good:#73e0a1;--warn:#ffcc75}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#19284b 0,#090d1c 55%);font:15px/1.5 system-ui,Segoe UI,Arial;color:var(--text);min-height:100vh}
-main{max-width:920px;margin:36px auto;padding:0 18px}.hero{padding:26px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#182846,#17152e);box-shadow:0 18px 50px #0006}
-.kicker{color:var(--cyan);font-weight:800;letter-spacing:.16em;font-size:12px}.hero h1{margin:8px 0;font-size:clamp(28px,5vw,42px);line-height:1.08}.hero p{color:var(--muted);max-width:700px;margin-bottom:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}.card{background:#11182b;border:1px solid var(--line);border-radius:16px;padding:18px}.card h2{font-size:17px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.btn{display:inline-block;border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(90deg,#35cde9,#9c79ff);color:#07101e;font-weight:800;cursor:pointer;margin:6px 6px 0 0}.btn.secondary{background:#263653;color:var(--text);border:1px solid #405174}.btn:disabled{opacity:.45;cursor:not-allowed}input[type=file]{max-width:100%;margin:8px 0;color:var(--muted)}.status{padding:12px;border-radius:10px;background:#0b1223;border:1px solid var(--line);margin-top:12px;color:var(--muted);overflow-wrap:anywhere}.status.good{color:var(--good)}.status.warn{color:var(--warn)}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;background:#080d19;border:1px solid var(--line);padding:12px;border-radius:10px;color:#cfe4ff;font-size:12px}
-label{display:block;margin:9px 0 4px;color:var(--muted);font-size:13px}input[type=number]{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:#080d19;color:var(--text)}.field{margin:10px 0}.notice{border-left:3px solid var(--warn);padding:10px 13px;background:#201a13;color:#f4d9a8;border-radius:6px;font-size:13px;margin-top:14px}
+main{max-width:980px;margin:28px auto;padding:0 16px}.hero{padding:clamp(20px,4vw,32px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#182846,#17152e);box-shadow:0 18px 50px #0006}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:.14em;font-size:11px}.hero h1{margin:8px 0;font-size:clamp(27px,6vw,43px);line-height:1.08}.hero p{color:var(--muted);max-width:720px;margin-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:16px}.card{background:#11182b;border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.card h2{font-size:17px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(90deg,#35cde9,#9c79ff);color:#07101e;font-weight:800;cursor:pointer;margin:6px 6px 0 0}.btn.secondary{background:#263653;color:var(--text);border:1px solid #405174}.btn:disabled{opacity:.45;cursor:not-allowed}input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.drop{display:block;border:1px dashed #557099;border-radius:13px;padding:20px 14px;text-align:center;background:#0b1223;cursor:pointer;margin-top:12px}.drop:hover,.drop:focus-within{border-color:var(--cyan);background:#101b31}.drop strong{display:block;color:var(--cyan);font-size:15px}.drop span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.status{padding:11px;border-radius:10px;background:#0b1223;border:1px solid var(--line);margin-top:12px;color:var(--muted);overflow-wrap:anywhere}.status.good{color:var(--good)}.status.warn{color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin-top:12px}.stat{background:#0b1223;border:1px solid var(--line);border-radius:11px;padding:12px}.stat b{display:block;font-size:20px;color:var(--cyan);overflow-wrap:anywhere}.stat span{font-size:11px;color:var(--muted)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;background:#080d19;border:1px solid var(--line);padding:12px;border-radius:10px;color:#cfe4ff;font-size:12px}
+.notice{border-left:3px solid var(--warn);padding:10px 13px;background:#201a13;color:#f4d9a8;border-radius:6px;font-size:13px;margin-top:12px}
 .ad-slot{margin:16px 0;min-height:90px;border:1px dashed #405174;border-radius:12px;background:#0b1223;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;color:var(--muted)}.ad-slot strong{font-size:11px;letter-spacing:.14em;color:#8292b4}.ad-slot span{font-size:12px;margin-top:4px}
-footer{color:var(--muted);font-size:12px;text-align:center;margin:20px}
-</style>
-
-<style>
+footer{color:var(--muted);font-size:12px;text-align:center;margin:20px}a{color:var(--cyan)}
 #analyticsConsent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:760px;margin:auto;padding:16px;background:#141b31;border:1px solid #405174;border-radius:14px;box-shadow:0 12px 40px #000a}
-#analyticsConsent p{margin:6px 0 12px;color:#c5d0e8;font-size:13px}
-#analyticsConsent button{border:0;border-radius:8px;padding:9px 13px;margin:4px 8px 0 0;font-weight:700;cursor:pointer}
-#allowAnalytics{background:#43e5ff;color:#07101e}#denyAnalytics{background:#263653;color:#eef3ff;border:1px solid #405174!important}
+#analyticsConsent p{margin:6px 0 12px;color:#c5d0e8;font-size:13px}#analyticsConsent button{border:0;border-radius:8px;padding:9px 13px;margin:4px 8px 0 0;font-weight:700;cursor:pointer}#allowAnalytics{background:#43e5ff;color:#07101e}#denyAnalytics{background:#263653;color:#eef3ff;border:1px solid #405174!important}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7541530695018688" crossorigin="anonymous"></script>
 </head>
 <body>
 <main>
 <section class="hero">
-<div class="kicker">WINDOWS COMPANION • LOCAL FILE TOOL</div>
+<div class="kicker">LOCAL FILE TOOL • NO GAME LOGIN</div>
 <h1>SUBWAY SURFERS<br>Save Companion</h1>
-<p>Back up a save file and inspect whether it is a readable JSON or text format. This tool runs locally in your browser and does not connect to, inject into, or modify the running game.</p>
+<p>Choose a save file to inspect it on this device. The file is not uploaded. The reader can identify some common save fields when they are present, but unknown formats will be reported rather than guessed at.</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf" target="_blank" rel="noopener">Get official Subway Surfers</a>
 </section>
-<div class="ad-slot" aria-label="Advertisement placement"><strong>ADVERTISEMENT</strong><span>AdSense is connected. Ads appear after site approval and Auto ads activation.</span></div>
+<div class="ad-slot" aria-label="Advertisement"><strong>ADVERTISEMENT</strong><span>Ad availability depends on Google AdSense approval and settings.</span></div>
 <div class="grid">
 <section class="card">
-<h2>1. Choose your save file</h2>
-<p class="muted">Select a copy of the Subway Surfers save file. The original file is not changed by selecting it.</p>
-<input id="file" type="file">
-<div id="fileInfo" class="status">No file selected.</div>
-<button id="backup" class="btn" disabled>Download backup</button>
+<h2>1. Select your save file</h2>
+<p class="muted">Choose a file from your computer, or drag it into the area below. Selecting a file does not change it.</p>
+<label class="drop" for="file"><strong>＋ Choose a save file</strong><span>or drag and drop a file here</span><input id="file" type="file"></label>
+<div id="fileInfo" class="status" aria-live="polite">No file selected.</div>
+<button id="inspect" class="btn" disabled>Read save information</button>
 </section>
 <section class="card">
-<h2>2. Inspect the file</h2>
-<p class="muted">Checks for common readable formats and displays a small preview. Binary or encrypted files are reported as unsupported rather than guessed at.</p>
-<button id="inspect" class="btn secondary" disabled>Inspect selected file</button>
+<h2>2. Save information</h2>
+<p class="muted">If the selected file contains recognizable fields, they will appear here. Missing fields stay blank instead of being guessed.</p>
 <div id="inspectStatus" class="status">Waiting for a file.</div>
+<div id="stats" class="stats"><div class="stat"><b>—</b><span>Coins</span></div><div class="stat"><b>—</b><span>Keys</span></div><div class="stat"><b>—</b><span>Highest score</span></div><div class="stat"><b>—</b><span>Old highest score</span></div></div>
 </section>
 <section class="card">
-<h2>3. Save editing</h2>
-<p class="muted">A safe editor requires the exact save format and field names for your game version. This starter companion does not invent values or rewrite unknown data.</p>
-<div class="notice">No live game connection or working coin/key/unlock edits are included. Subway Surfers save formats can vary, and an incorrect edit may make a save unusable.</div>
+<h2>3. Optional file copy</h2>
+<p class="muted">You do not need to download anything to use the reader. If you want a separate copy before experimenting elsewhere, you can download one here.</p>
+<button id="backup" class="btn secondary" disabled>Download a copy (optional)</button>
+<div class="notice">This site currently reads save files only. It does not unlock items, change coin/key totals, connect to BlueStacks, or modify the running game.</div>
 </section>
 </div>
 <section class="card" style="margin-top:14px">
 <h2>File preview</h2>
-<pre id="preview">Your file preview will appear here after inspection.</pre>
+<p class="muted">A limited preview is shown for troubleshooting. Sensitive information in a save file should not be shared publicly.</p>
+<pre id="preview">Choose a file and select “Read save information”.</pre>
 </section>
-<div class="ad-slot" aria-label="Advertisement placement"><strong>ADVERTISEMENT</strong><span>Ad space reserved. Ads are not active yet.</span></div>
-<footer>Save files stay in your browser. Optional analytics only runs if you consent. • <a href="privacy.html" style="color:#43e5ff">Privacy</a></footer>
-
+<div class="ad-slot" aria-label="Advertisement"><strong>ADVERTISEMENT</strong><span>Ad placement. Ads may not show until the site is approved.</span></div>
+<footer>Files are processed locally in your browser. Optional analytics runs only with consent. · <a href="privacy.html">Privacy</a></footer>
 <section id="analyticsConsent" role="dialog" aria-label="Analytics choice" hidden>
-  <strong>Help improve this website?</strong>
-  <p>With your permission, Google Analytics measures visits and general tool-use events. It does not receive the save-file contents or file name. You can choose not to allow analytics. <a href="privacy.html" style="color:#43e5ff">Privacy details</a>.</p>
-  <button id="allowAnalytics" type="button">Allow analytics</button>
-  <button id="denyAnalytics" type="button">No thanks</button>
+<strong>Help improve this website?</strong>
+<p>With your permission, Google Analytics measures visits and general tool-use events. It does not receive save-file contents or file names. <a href="privacy.html">Privacy details</a>.</p>
+<button id="allowAnalytics" type="button">Allow analytics</button><button id="denyAnalytics" type="button">No thanks</button>
 </section>
 </main>
 <script>
-const GA_MEASUREMENT_ID = 'G-WNX9GGSFCJ';
-let analyticsEnabled = localStorage.getItem('analytics-consent') === 'granted';
-function loadAnalytics(){
-  if(window.gtag || !analyticsEnabled) return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function(){window.dataLayer.push(arguments);};
-  window.gtag('js', new Date());
-  window.gtag('config', GA_MEASUREMENT_ID);
-  const tag = document.createElement('script');
-  tag.async = true;
-  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
-  document.head.appendChild(tag);
-}
-function trackUse(eventName){
-  if(analyticsEnabled && window.gtag) window.gtag('event', eventName);
-}
-const consentBox = document.getElementById('analyticsConsent');
-if(!localStorage.getItem('analytics-consent')) consentBox.hidden = false;
-document.getElementById('allowAnalytics').addEventListener('click',()=>{
-  localStorage.setItem('analytics-consent','granted');
-  analyticsEnabled = true;
-  consentBox.hidden = true;
-  loadAnalytics();
-});
-document.getElementById('denyAnalytics').addEventListener('click',()=>{
-  localStorage.setItem('analytics-consent','denied');
-  analyticsEnabled = false;
-  consentBox.hidden = true;
-});
-if(analyticsEnabled) loadAnalytics();
-
-const fileInput=document.getElementById('file');
-const info=document.getElementById('fileInfo');
-const inspectStatus=document.getElementById('inspectStatus');
-const preview=document.getElementById('preview');
-const backup=document.getElementById('backup');
-const inspect=document.getElementById('inspect');
+const GA_MEASUREMENT_ID='G-WNX9GGSFCJ';
+let analyticsEnabled=localStorage.getItem('analytics-consent')==='granted';
+function loadAnalytics(){if(window.gtag||!analyticsEnabled)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config',GA_MEASUREMENT_ID);const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_MEASUREMENT_ID;document.head.appendChild(s)}
+function trackUse(name){if(analyticsEnabled&&window.gtag)window.gtag('event',name)}
+const consent=document.getElementById('analyticsConsent');
+if(!localStorage.getItem('analytics-consent'))consent.hidden=false;
+document.getElementById('allowAnalytics').onclick=()=>{localStorage.setItem('analytics-consent','granted');analyticsEnabled=true;consent.hidden=true;loadAnalytics()};
+document.getElementById('denyAnalytics').onclick=()=>{localStorage.setItem('analytics-consent','denied');analyticsEnabled=false;consent.hidden=true};
+if(analyticsEnabled)loadAnalytics();
+const fileInput=document.getElementById('file'),info=document.getElementById('fileInfo'),status=document.getElementById('inspectStatus'),preview=document.getElementById('preview'),stats=document.getElementById('stats'),inspect=document.getElementById('inspect'),backup=document.getElementById('backup');
 let selected=null;
-fileInput.addEventListener('change',()=>{
- selected=fileInput.files&&fileInput.files[0]||null;
- backup.disabled=inspect.disabled=!selected;
- preview.textContent='Your file preview will appear here after inspection.';
- inspectStatus.textContent='Waiting for inspection.';
- if(selected){info.textContent=`Selected: ${selected.name} • ${selected.size.toLocaleString()} bytes`;trackUse('save_file_selected');}
- else info.textContent='No file selected.';
-});
-backup.addEventListener('click',()=>{
- if(!selected)return;
- const url=URL.createObjectURL(selected),a=document.createElement('a');
- a.href=url;a.download=selected.name+'.backup';a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
- info.textContent='Backup download started. Keep this copy somewhere safe.';trackUse('backup_download');
-});
-inspect.addEventListener('click',async()=>{
- if(!selected)return;
- trackUse('save_file_inspected');
- const buf=await selected.arrayBuffer();
- const bytes=new Uint8Array(buf);
- let printable=0;
- for(const b of bytes.slice(0,Math.min(bytes.length,4096))) if(b===9||b===10||b===13||(b>=32&&b<=126)) printable++;
- const ratio=bytes.length?printable/Math.min(bytes.length,4096):1;
- let decoded=new TextDecoder('utf-8',{fatal:false}).decode(buf);
- const looksJson=(()=>{const t=decoded.trim();return (t.startsWith('{')&&t.endsWith('}'))||(t.startsWith('[')&&t.endsWith(']'));})();
- const looksText=ratio>0.82;
- if(looksJson){
-   try{const obj=JSON.parse(decoded);inspectStatus.className='status good';inspectStatus.textContent='Readable JSON detected. This tool can preview it, but does not yet know the verified Subway Surfers schema for your installed version.';preview.textContent=JSON.stringify(obj,null,2).slice(0,12000);return;}catch(e){}
- }
- if(looksText){
-   inspectStatus.className='status warn';inspectStatus.textContent='Mostly readable text detected, but the exact save format is not verified. No edits were made.';preview.textContent=decoded.slice(0,12000);return;
- }
- inspectStatus.className='status warn';inspectStatus.textContent='This appears to be binary, compressed, or otherwise non-plain-text data. Safe inspection only; this tool will not rewrite it.';preview.textContent='Binary/unknown format. File size: '+bytes.length+' bytes. A verified format specification or game-version-specific parser is needed before editing.';
-});
+const fieldNames=[['AmountOfCoins','Coins'],['AmountOfKeys','Keys'],['HighestScore','Highest score'],['OldHighestScore','Old highest score']];
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function extract(text,key){
+ const re=new RegExp(esc(key)+'[\\s\\S]{0,18}?(-?\\d{1,12})','i');
+ const m=text.match(re);return m?m[1]:null;
+}
+function renderStats(values){
+ stats.innerHTML='';
+ for(const [key,label] of fieldNames){const v=values[key];const el=document.createElement('div');el.className='stat';const b=document.createElement('b');b.textContent=v===null?'—':Number(v).toLocaleString();const s=document.createElement('span');s.textContent=label;el.append(b,s);stats.append(el)}
+}
+fileInput.addEventListener('change',()=>setFile(fileInput.files&&fileInput.files[0]));
+function setFile(file){selected=file||null;inspect.disabled=backup.disabled=!selected;preview.textContent='Choose “Read save information” to inspect this file.';renderStats({AmountOfCoins:null,AmountOfKeys:null,HighestScore:null,OldHighestScore:null});status.className='status';status.textContent='Waiting for a file.';info.textContent=selected?'Selected: '+selected.name+' · '+selected.size.toLocaleString()+' bytes':'No file selected.';if(selected)trackUse('save_file_selected')}
+const drop=document.querySelector('.drop');
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.style.borderColor='var(--cyan)'});
+drop.addEventListener('dragleave',()=>drop.style.borderColor='');
+drop.addEventListener('drop',e=>{e.preventDefault();drop.style.borderColor='';const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f){setFile(f);try{fileInput.files=e.dataTransfer.files}catch(_){}}});
+backup.addEventListener('click',()=>{if(!selected)return;const url=URL.createObjectURL(selected),a=document.createElement('a');a.href=url;a.download=selected.name+'.copy';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);info.textContent='Your optional copy download has started.';trackUse('backup_download')});
+inspect.addEventListener('click',async()=>{if(!selected)return;if(selected.size>25*1024*1024){status.className='status warn';status.textContent='This file is larger than the 25 MB reader limit.';return}inspect.disabled=true;status.textContent='Reading file locally…';try{const buf=await selected.arrayBuffer();const bytes=new Uint8Array(buf);const decoded=new TextDecoder('utf-8',{fatal:false}).decode(buf);const values={};for(const [key] of fieldNames)values[key]=extract(decoded,key);renderStats(values);const found=Object.values(values).some(v=>v!==null);let printable=0;for(const b of bytes.slice(0,Math.min(bytes.length,4096)))if(b===9||b===10||b===13||(b>=32&&b<=126))printable++;const ratio=bytes.length?printable/Math.min(bytes.length,4096):1;const trimmed=decoded.trim();const isJson=(trimmed.startsWith('{')&&trimmed.endsWith('}'))||(trimmed.startsWith('[')&&trimmed.endsWith(']'));if(isJson){try{const obj=JSON.parse(decoded);preview.textContent=JSON.stringify(obj,null,2).slice(0,10000)}catch(_){preview.textContent=decoded.slice(0,10000)}}else if(ratio>.35){preview.textContent=decoded.slice(0,10000)}else{preview.textContent='Binary or encoded file. Size: '+bytes.length.toLocaleString()+' bytes. A verified parser for this exact game version is needed for deeper inspection.'}if(found){status.className='status good';status.textContent='Found one or more familiar save fields. Values are read-only and have not been changed.'}else if(isJson||ratio>.82){status.className='status warn';status.textContent='Readable data found, but no familiar Subway Surfers fields were recognized.'}else{status.className='status warn';status.textContent='This looks like a binary, compressed, or encoded save. No values could be safely identified.'}trackUse('save_file_inspected')}catch(err){status.className='status warn';status.textContent='Could not read this file in the browser. Try selecting it again.';preview.textContent='Read error.'}finally{inspect.disabled=!selected}});
 </script>
 </body>
 </html>
