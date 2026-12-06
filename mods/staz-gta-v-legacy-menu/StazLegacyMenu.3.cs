@@ -56,6 +56,7 @@ public sealed class StazLegacyMenu : Script
         "WORLD   /  SET NOON",
         "WORLD   /  SET MIDNIGHT",
         "NPC     /  CROWD FLEE REACTION",
+        "MONEY   /  SET STORY CASH TO MAX",
         "CLOSE MENU"
     };
 
@@ -160,9 +161,20 @@ public sealed class StazLegacyMenu : Script
                 TriggerCrowdReaction(player);
                 break;
             case 11:
+                SetMaximumStoryCash();
+                break;
+            case 12:
                 _menuOpen = false;
                 break;
         }
+    }
+
+    private void SetMaximumStoryCash()
+    {
+        // ScriptHookVDotNet exposes the active protagonist's Story Mode cash
+        // through Player.Money. This is capped at Int32.MaxValue, not literal infinity.
+        Game.Player.Money = int.MaxValue;
+        Notify("Maximum Story Mode cash set for this character");
     }
 
     private void SpawnSelectedVehicle(Ped player)
