@@ -31,19 +31,18 @@ The cash option sets the active protagonist's Story Mode cash to the maximum val
 
 The player section also includes instant health/armor restoration and a Story Mode wanted-level clear option.
 
-## Build and install
+## Install
 
-A Windows GitHub Actions workflow now compiles the menu as a ScriptHookVDotNet v3 class library and packages the install files.
+The menu is supplied as a ScriptHookVDotNet v3 source script, so a separate DLL build is not required for this install route.
 
-1. Open the repository's **Actions** tab and select **Build STAZ Legacy Menu**.
-2. Open the latest successful run and download the **STAZ-Legacy-Menu** artifact.
-3. Extract the ZIP.
-4. Back up your GTA V Legacy folder and existing mods.
-5. Install compatible Script Hook V and ScriptHookVDotNet v3 using their official instructions.
-6. Run `INSTALL-STAZ.ps1` from the extracted package and enter the folder containing `GTA5.exe`.
-7. Start Story Mode and press **F5**.
+1. Back up your GTA V Legacy folder and existing mods.
+2. Install compatible Script Hook V and ScriptHookVDotNet v3 using their official instructions.
+3. Download `StazLegacyMenu.3.cs` and `INSTALL-STAZ.ps1` from this folder.
+4. Put both files in the same folder.
+5. Run `INSTALL-STAZ.ps1` and enter the GTA V Legacy folder containing `GTA5.exe`.
+6. Start Story Mode and press **F5**.
 
-The installer copies only `StazLegacyMenu.dll` into the game's `scripts` folder. It does not bundle third-party loader files.
+The installer copies only `StazLegacyMenu.3.cs` into the game's `scripts` folder. It does not bundle third-party loader files. The optional .NET project and GitHub build workflow are retained for producing a DLL, but a successful DLL build has not yet been verified.
 
 ## Contact
 Want to ask a question or talk about STAZ? Find me here:
@@ -67,5 +66,3 @@ This repository contains source code, a .NET Framework 4.8 project, a Windows bu
 - [ScriptHookVDotNet user guides](https://github.com/scripthookvdotnet/scripthookvdotnet/wiki/User-Guides)
 - [ScriptHookVDotNet getting started](https://github.com/scripthookvdotnet/scripthookvdotnet/wiki/Getting-Started)
 
-
-Build verification: UI type aliases are explicitly mapped to ScriptHookVDotNet's GTA.UI namespace.
