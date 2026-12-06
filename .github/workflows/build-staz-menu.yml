@@ -12,6 +12,24 @@ on:
   workflow_dispatch:
 
 jobs:
+  compile-check:
+    runs-on: windows-latest
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: mods/staz-gta-v-legacy-menu
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Compile optional DLL project
+        run: dotnet build StazLegacyMenu.csproj --configuration Release
+
   package:
     runs-on: windows-latest
     defaults:
