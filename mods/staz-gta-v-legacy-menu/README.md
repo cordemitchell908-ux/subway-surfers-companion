@@ -66,3 +66,6 @@ This repository contains source code, a .NET Framework 4.8 project, a Windows bu
 ## Official documentation
 - [ScriptHookVDotNet user guides](https://github.com/scripthookvdotnet/scripthookvdotnet/wiki/User-Guides)
 - [ScriptHookVDotNet getting started](https://github.com/scripthookvdotnet/scripthookvdotnet/wiki/Getting-Started)
+
+
+Build verification: UI type aliases are explicitly mapped to ScriptHookVDotNet's GTA.UI namespace.
