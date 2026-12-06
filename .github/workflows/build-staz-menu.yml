@@ -1,4 +1,4 @@
-name: Build STAZ Legacy Menu
+name: Package STAZ Legacy Menu
 
 on:
   push:
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  package:
     runs-on: windows-latest
     defaults:
       run:
@@ -21,28 +21,28 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Set up .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: "8.0.x"
+      - name: Validate package inputs
+        shell: pwsh
+        run: |
+          $required = @("StazLegacyMenu.3.cs", "INSTALL-STAZ.ps1", "README.md")
+          foreach ($file in $required) {
+            if (-not (Test-Path $file)) { throw "Required package file missing: $file" }
+          }
 
-      - name: Restore and compile
-        run: dotnet build StazLegacyMenu.csproj --configuration Release
-
-      - name: Assemble install package
+      - name: Assemble source install package
         shell: pwsh
         run: |
           $package = Join-Path $env:RUNNER_TEMP "STAZ"
-          New-Item -ItemType Directory -Force -Path (Join-Path $package "scripts") | Out-Null
-          Copy-Item "bin/Release/StazLegacyMenu.dll" (Join-Path $package "scripts/")
-          Copy-Item "README.md" $package
+          New-Item -ItemType Directory -Force -Path $package | Out-Null
+          Copy-Item "StazLegacyMenu.3.cs" $package
           Copy-Item "INSTALL-STAZ.ps1" $package
+          Copy-Item "README.md" $package
           Compress-Archive -Path "$package/*" -DestinationPath (Join-Path $env:GITHUB_WORKSPACE "STAZ-Legacy-Menu.zip") -Force
 
-      - name: Upload install package
+      - name: Upload source install package
         uses: actions/upload-artifact@v4
         with:
-          name: STAZ-Legacy-Menu
+          name: STAZ-Legacy-Menu-Source
           path: STAZ-Legacy-Menu.zip
           if-no-files-found: error
           retention-days: 30
