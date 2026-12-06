@@ -24,7 +24,7 @@ public sealed class StazLegacyMenu : Script
     private bool _npcVoiceReactions = true;
     private int _weatherIndex;
     private int _vehicleIndex;
-    private int _lastCrowdReaction;
+    private int _lastCrowdReaction = -5000;
 
     private readonly string[] _weatherNames =
     {
@@ -302,8 +302,10 @@ public sealed class StazLegacyMenu : Script
 
     private void DrawMenu()
     {
-        int x = 36;
-        int y = 72;
+        float sx = Screen.Width / 1280.0f;
+        float sy = Screen.Height / 720.0f;
+        int x = (int)(36 * sx);
+        int y = (int)(72 * sy);
 
         // Dark panel and purple selection stripe give the menu a consistent STAZ identity.
         Function.Call(Hash.DRAW_RECT, 0.205f, 0.390f, 0.385f, 0.690f, 17, 13, 25, 225);
@@ -311,14 +313,14 @@ public sealed class StazLegacyMenu : Script
         Function.Call(Hash.DRAW_RECT, 0.205f, 0.180f, 0.385f, 0.0025f, 150, 65, 220, 255);
 
         DrawText("STAZ  //  STORY MODE", x, y, 0.48f, Color.FromArgb(255, 205, 155, 255));
-        DrawText("LEGACY  •  SINGLE PLAYER", x, y + 25, 0.22f, Color.FromArgb(255, 175, 165, 185));
+        DrawText("LEGACY  •  SINGLE PLAYER", x, y + (int)(25 * sy), 0.22f, Color.FromArgb(255, 175, 165, 185));
         DrawText("UP/DOWN SELECT  •  ENTER CONFIRM  •  BACKSPACE CLOSE",
-            x, y + 47, 0.20f, Color.Gainsboro);
+            x, y + (int)(47 * sy), 0.20f, Color.Gainsboro);
 
         for (int i = 0; i < _items.Length; i++)
         {
-            int rowY = y + 82 + i * 23;
-            float normalizedY = (rowY + 9.0f) / 720.0f;
+            int rowY = y + (int)((82 + i * 23) * sy);
+            float normalizedY = (rowY + 9.0f * sy) / Screen.Height;
             if (i == _selected)
                 Function.Call(Hash.DRAW_RECT, 0.205f, normalizedY, 0.365f, 0.025f, 74, 35, 100, 225);
 
@@ -338,7 +340,7 @@ public sealed class StazLegacyMenu : Script
             DrawText(prefix + label, x, rowY, 0.27f, color);
         }
 
-        DrawText("STAZ  /  BUILD 04", x, y + 82 + _items.Length * 23, 0.20f,
+        DrawText("STAZ  /  BUILD 05", x, y + (int)((82 + _items.Length * 23) * sy), 0.20f,
             Color.FromArgb(255, 160, 145, 175));
     }
 
