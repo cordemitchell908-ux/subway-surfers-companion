@@ -12,17 +12,13 @@
 | Money | Set the active Story Mode protagonist's cash to the maximum supported integer value |
 | Vehicles | Spawn Comet, Sultan, Banshee, Buffalo, or Elegy; purple/black custom colors; STAZ plate; repair/clean; vehicle invincibility |
 | World | Cycle weather presets; set noon or midnight |
-| NPC reactions | Manual nearby crowd flee reaction; optional flee response when the player fires; one frightened ambient voice cue per reaction |
-| Presentation | Purple/black menu panel, highlighted selection row, toggle states, optional subtle camera feedback while firing |
+| NPC reactions | Manual nearby crowd flee reaction; optional ambient frightened voice cue |
+| Interface | Purple/black menu panel, highlighted selection row, toggle states, compact build label |
 
 ### NPC behavior
 - **Crowd flee reaction:** sends up to 12 nearby ambient pedestrians fleeing for a short period.
-- **Panic on gunfire:** optional automatic nearby-pedestrian flee response, with a cooldown to prevent constant retriggering.
-- **Voice cue:** one ambient frightened speech cue is played per crowd reaction to avoid overlapping a crowd full of voices.
+- **Voice reactions:** optional ambient frightened speech cue, with one voice cue per crowd event to avoid stacking several voices.
 - These are non-graphic game-world reactions. No blood or injury effects are included.
-
-### Camera feedback
-The optional camera setting adds a very subtle, rate-limited gameplay camera shake while the player fires. It is a cosmetic in-game effect, not a real-world weapon guide. Turn it off in the menu if you prefer a steady camera.
 
 ### Money note
 The cash option sets the active protagonist's Story Mode cash to the maximum value supported by the game's integer stat. It is a one-time set action, not a continuously enforced infinite-money mode. It does not affect GTA Online.
@@ -48,7 +44,7 @@ The cash option sets the active protagonist's Story Mode cash to the maximum val
 - .NET Framework 4.8 or later and supported Microsoft Visual C++ runtime
 
 ## Verification status
-This repository contains source code and installation notes. The updated source has **not** been compiled or launched in GTA V in this environment, so API compatibility and in-game behavior still need verification on a GTA V Legacy installation. In particular, native speech and camera feedback can vary with game/runtime versions. No third-party loader binaries are included.
+This repository contains source code and installation notes. The updated source has **not** been compiled or launched in GTA V in this environment, so API compatibility and in-game behavior still need verification on a GTA V Legacy installation. Native ambient speech and the vehicle customization properties should be checked against the installed ScriptHookVDotNet/game build. No third-party loader binaries are included.
 
 ## Official documentation
 - [ScriptHookVDotNet user guides](https://github.com/scripthookvdotnet/scripthookvdotnet/wiki/User-Guides)
