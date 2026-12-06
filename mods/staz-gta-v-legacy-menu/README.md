@@ -33,16 +33,16 @@ The player section also includes instant health/armor restoration and a Story Mo
 
 ## Install
 
-The menu is supplied as a ScriptHookVDotNet v3 source script (`.3.cs`). The package workflow bundles that script with the installer and instructions; it does not claim a compiled DLL.
+The Windows package workflow compiles the menu into `scripts/StazLegacyMenu.dll` and includes the `.3.cs` source as a fallback, along with the installer and instructions.
 
 1. Back up your GTA V Legacy folder and existing mods.
 2. Install compatible Script Hook V and ScriptHookVDotNet v3 using their official instructions.
-3. Download `StazLegacyMenu.3.cs` and `INSTALL-STAZ.ps1` from this folder.
-4. Put both files in the same folder.
+3. Download the latest **STAZ-Legacy-Menu** artifact from the repository's Actions page.
+4. Extract the ZIP.
 5. Run `INSTALL-STAZ.ps1` and enter the GTA V Legacy folder containing `GTA5.exe`.
 6. Start Story Mode and press **F5**.
 
-The installer copies only `StazLegacyMenu.3.cs` into the game's `scripts` folder. It does not bundle third-party loader files. The optional .NET project is retained for developers who want to compile a DLL separately. The downloadable source package does not require that project.
+The installer copies the compiled `scripts/StazLegacyMenu.dll` into the game's `scripts` folder. If the DLL is absent, it falls back to `StazLegacyMenu.3.cs`. The package does not bundle third-party loader files.
 
 ## Contact
 Want to ask a question or talk about STAZ? Find me here:
@@ -60,7 +60,7 @@ For your safety, keep conversations about the mod public when possible and don't
 - .NET Framework 4.8 or later and supported Microsoft Visual C++ runtime
 
 ## Verification status
-The package workflow checks that the source script, installer, and README exist, then bundles them into a ZIP artifact. This is packaging validation, not a C# compilation or an in-game test. The `.3.cs` source is intended for ScriptHookVDotNet v3 runtime loading. In-game behavior still needs verification on a GTA V Legacy installation. No third-party loader binaries are included.
+The Windows workflow compiles the .NET Framework 4.8 DLL, assembles the installer package, and uploads it as a GitHub Actions artifact. A successful compile confirms the source builds against the ScriptHookVDotNet v3.6.0 API package. It does not prove in-game behavior. The compiled DLL and `.3.cs` fallback both still need testing on a GTA V Legacy installation. No third-party loader binaries are included.
 
 ## Official documentation
 - [ScriptHookVDotNet user guides](https://github.com/scripthookvdotnet/scripthookvdotnet/wiki/User-Guides)
