@@ -1,41 +1,28 @@
 # STAZ: Make Los Santos Feel Alive
 
-**STAZ is a GTA V Legacy Story Mode mod menu focused on more believable NPC behavior and a more immersive game world.** The goal is to make encounters feel less scripted through natural reactions, crowd behavior, and improved visual feedback.
+**STAZ is a GTA V Legacy Story Mode mod menu focused on more believable NPC behavior and a more immersive game world.** The goal is to make the game world feel less scripted through natural ambient reactions and useful single-player customization.
 
 > **Platform:** GTA V Legacy on Windows PC · **Mode:** Single-player Story Mode only · **Status:** Early source release
-
-## The STAZ experience
-
-### NPC realism
-- More varied, natural NPC reactions to nearby events
-- Panic, fleeing, and crowd reactions
-- Planned: additional non-graphic reaction animations, voice reactions, and more convincing falls and recovery behavior
-
-### Weapon presentation
-- Planned: more noticeable, cosmetic weapon recoil
-- Planned: improved muzzle-flash and firing visual effects
-- Focused on presentation and game feel, not real-world weapon instruction
-
-### Player, vehicles, and world
-- Player invincibility, super jump, and sprint boost
-- Spawn Comet, Sultan, Banshee, Buffalo, or Elegy
-- Purple/black custom vehicle colors and STAZ plate
-- Repair and clean current vehicle
-- Current vehicle invincibility
-- Cycle weather presets and set noon or midnight
 
 ## What's working in this source version
 
 | Menu section | Current implementation |
 | --- | --- |
 | Player | Invincibility, super jump, sprint boost |
-| Vehicles | Vehicle selection and spawning, custom colors, STAZ plate, repair/clean, vehicle invincibility |
-| World | Weather presets, noon, midnight |
+| Money | Set the active Story Mode protagonist's cash to the maximum supported integer value |
+| Vehicles | Spawn Comet, Sultan, Banshee, Buffalo, or Elegy; custom purple/black colors; STAZ plate; repair/clean; vehicle invincibility |
+| World | Cycle weather presets; set noon or midnight |
 | NPCs | Basic nearby pedestrian flee reaction, up to 12 pedestrians per activation with a cooldown |
 
-## Development roadmap
+**Money note:** The new option sets the active protagonist's Story Mode cash to the maximum value supported by the game's integer stat. It is a one-time set action, not a continuously enforced infinite-money mode. ScriptHookVDotNet's `Player.Money` property supports Michael, Franklin, and Trevor.
 
-The following are **planned, not yet implemented or verified**: expanded NPC voice reactions, more varied non-graphic reaction and recovery animations, cosmetic weapon recoil, and enhanced muzzle-flash visuals. The current source does not include these features yet. STAZ does not advertise blood or graphic wound effects.
+## STAZ direction
+
+The project aims to expand ambient NPC realism with more varied, non-graphic reactions and crowd behavior. Additional NPC voice reactions and recovery animations are future ideas, not current features.
+
+## Planned work
+
+The following are **not implemented or verified** in this source version: expanded NPC voice reactions, additional reaction and recovery animations, and broader presentation improvements. This README describes the current code accurately and does not promise unfinished features.
 
 ## Controls
 - **F5**: Open/close menu
