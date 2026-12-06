@@ -19,9 +19,13 @@ public sealed class StazLegacyMenu : Script
     private bool _superJump;
     private bool _sprintBoost;
     private bool _vehicleInvincible;
+    private bool _npcPanicOnGunfire;
+    private bool _cameraFeedback = true;
     private int _weatherIndex;
     private int _vehicleIndex;
     private int _lastCrowdReaction;
+    private int _lastShotReaction;
+    private int _lastCameraFeedback;
 
     private readonly string[] _weatherNames =
     {
@@ -56,7 +60,9 @@ public sealed class StazLegacyMenu : Script
         "WORLD   /  SET NOON",
         "WORLD   /  SET MIDNIGHT",
         "NPC     /  CROWD FLEE REACTION",
+        "NPC     /  PANIC ON GUNFIRE",
         "MONEY   /  SET STORY CASH TO MAX",
+        "FEEL    /  CAMERA FEEDBACK",
         "CLOSE MENU"
     };
 
@@ -72,8 +78,13 @@ public sealed class StazLegacyMenu : Script
     {
         Function.Call(Hash.SET_PLAYER_INVINCIBLE, Game.Player.Handle, false);
         Function.Call(Hash.SET_RUN_SPRINT_MULTIPLIER_FOR_PLAYER, Game.Player.Handle, 1.0f);
-        if (Game.Player.Character != null && Game.Player.Character.Exists())
-            Function.Call(Hash.SET_ENTITY_INVINCIBLE, Game.Player.Character.Handle, false);
+        Ped player = Game.Player.Character;
+        if (player != null && player.Exists())
+        {
+            Function.Call(Hash.SET_ENTITY_INVINCIBLE, player.Handle, false);
+            if (player.IsInVehicle() && player.CurrentVehicle != null && player.CurrentVehicle.Exists())
+                Function.Call(Hash.SET_ENTITY_INVINCIBLE, player.CurrentVehicle.Handle, false);
+        }
     }
 
     private void OnKeyDown(object sender, KeyEventArgs e)
@@ -106,6 +117,28 @@ public sealed class StazLegacyMenu : Script
 
         Function.Call(Hash.SET_RUN_SPRINT_MULTIPLIER_FOR_PLAYER,
             Game.Player.Handle, _sprintBoost ? 1.35f : 1.0f);
+
+        // Optional ambient crowd response. This is a non-graphic flee reaction.
+        if (_npcPanicOnGunfire && Function.Call<bool>(Hash.IS_PED_SHOOTING, player.Handle))
+        {
+            int now = Game.GameTime;
+            if (now - _lastShotReaction > 3000)
+            {
+                _lastShotReaction = now;
+                ReactNearbyPeds(player, 32.0f, 12, true);
+            }
+        }
+
+        // Subtle, game-only camera feedback while the player is firing.
+        if (_cameraFeedback && Function.Call<bool>(Hash.IS_PED_SHOOTING, player.Handle))
+        {
+            int now = Game.GameTime;
+            if (now - _lastCameraFeedback > 180)
+            {
+                _lastCameraFeedback = now;
+                Function.Call(Hash.SHAKE_GAMEPLAY_CAM, "SMALL_EXPLOSION_SHAKE", 0.035f);
+            }
+        }
 
         if (_menuOpen)
             DrawMenu();
@@ -161,9 +194,19 @@ public sealed class StazLegacyMenu : Script
                 TriggerCrowdReaction(player);
                 break;
             case 11:
-                SetMaximumStoryCash();
+                _npcPanicOnGunfire = !_npcPanicOnGunfire;
+                Notify("NPC panic on gunfire " + State(_npcPanicOnGunfire));
                 break;
             case 12:
+                SetMaximumStoryCash();
+                break;
+            case 13:
+                _cameraFeedback = !_cameraFeedback;
+                if (!_cameraFeedback)
+                    Function.Call(Hash.STOP_GAMEPLAY_CAM_SHAKING, true);
+                Notify("Camera feedback " + State(_cameraFeedback));
+                break;
+            case 14:
                 _menuOpen = false;
                 break;
         }
@@ -171,8 +214,8 @@ public sealed class StazLegacyMenu : Script
 
     private void SetMaximumStoryCash()
     {
-        // ScriptHookVDotNet exposes the active protagonist's Story Mode cash
-        // through Player.Money. This is capped at Int32.MaxValue, not literal infinity.
+        // Sets the active protagonist's Story Mode cash to the maximum
+        // supported integer value. This is not literal or continuously enforced infinity.
         Game.Player.Money = int.MaxValue;
         Notify("Maximum Story Mode cash set for this character");
     }
@@ -237,35 +280,67 @@ public sealed class StazLegacyMenu : Script
             Notify("Crowd reaction cooling down");
             return;
         }
-        _lastCrowdReaction = now;
 
+        _lastCrowdReaction = now;
+        int affected = ReactNearbyPeds(player, 20.0f, 12, true);
+        Notify("Nearby NPCs reacted: " + affected);
+    }
+
+    private int ReactNearbyPeds(Ped player, float radius, int limit, bool voiceReaction)
+    {
         int affected = 0;
+        Ped firstAffected = null;
+
         foreach (Ped ped in World.GetAllPeds())
         {
             if (ped == null || !ped.Exists() || ped == player || ped.IsDead || ped.IsInVehicle())
                 continue;
-            if (ped.IsPersistent || ped.Position.DistanceTo(player.Position) > 20.0f)
+            if (ped.IsPersistent || ped.Position.DistanceTo(player.Position) > radius)
                 continue;
 
             Function.Call(Hash.TASK_SMART_FLEE_PED, ped.Handle, player.Handle,
-                45.0f, 4500, false, false);
+                radius + 25.0f, 6500, false, false);
             Function.Call(Hash.SET_PED_KEEP_TASK, ped.Handle, true);
+
+            if (firstAffected == null)
+                firstAffected = ped;
+
             affected++;
-            if (affected >= 12) break;
+            if (affected >= limit) break;
         }
-        Notify("Nearby NPCs reacted: " + affected);
+
+        // One voice cue per crowd event avoids stacking several voices at once.
+        if (voiceReaction && firstAffected != null && firstAffected.Exists())
+        {
+            Function.Call(Hash.PLAY_PED_AMBIENT_SPEECH_NATIVE,
+                firstAffected.Handle, "GENERIC_FRIGHTENED_HIGH", "SPEECH_PARAMS_FORCE");
+        }
+
+        return affected;
     }
 
     private void DrawMenu()
     {
         int x = 36;
         int y = 72;
-        DrawText("STAZ  //  STORY MODE", x, y, 0.48f, Color.FromArgb(255, 190, 125, 255));
-        DrawText("F5 TOGGLE   |   ARROWS NAVIGATE   |   ENTER SELECT   |   BACKSPACE CLOSE",
-            x, y + 27, 0.22f, Color.Gainsboro);
+
+        // Dark panel and purple selection stripe give the menu a consistent STAZ identity.
+        Function.Call(Hash.DRAW_RECT, 0.205f, 0.505f, 0.385f, 0.635f, 17, 13, 25, 225);
+        Function.Call(Hash.DRAW_RECT, 0.014f, 0.505f, 0.006f, 0.635f, 150, 65, 220, 255);
+        Function.Call(Hash.DRAW_RECT, 0.205f, 0.174f, 0.385f, 0.0025f, 150, 65, 220, 255);
+
+        DrawText("STAZ  //  STORY MODE", x, y, 0.48f, Color.FromArgb(255, 205, 155, 255));
+        DrawText("LEGACY  •  SINGLE PLAYER", x, y + 25, 0.22f, Color.FromArgb(255, 175, 165, 185));
+        DrawText("UP/DOWN SELECT  •  ENTER CONFIRM  •  BACKSPACE CLOSE",
+            x, y + 47, 0.20f, Color.Gainsboro);
 
         for (int i = 0; i < _items.Length; i++)
         {
+            int rowY = y + 82 + i * 23;
+            float normalizedY = 0.235f + i * 0.0265f;
+            if (i == _selected)
+                Function.Call(Hash.DRAW_RECT, 0.205f, normalizedY, 0.365f, 0.025f, 74, 35, 100, 225);
+
             string label = _items[i];
             if (i == 4) label += _vehicleNames[_vehicleIndex];
             if (i == 7) label += _weatherNames[_weatherIndex];
@@ -273,13 +348,18 @@ public sealed class StazLegacyMenu : Script
             if (i == 1) label += _superJump ? "  [ON]" : "  [OFF]";
             if (i == 2) label += _sprintBoost ? "  [ON]" : "  [OFF]";
             if (i == 6) label += _vehicleInvincible ? "  [ON]" : "  [OFF]";
+            if (i == 11) label += _npcPanicOnGunfire ? "  [ON]" : "  [OFF]";
+            if (i == 13) label += _cameraFeedback ? "  [ON]" : "  [OFF]";
 
             string prefix = i == _selected ? "> " : "  ";
             Color color = i == _selected
-                ? Color.FromArgb(255, 205, 155, 255)
-                : Color.White;
-            DrawText(prefix + label, x, y + 55 + i * 24, 0.29f, color);
+                ? Color.FromArgb(255, 235, 215, 255)
+                : Color.FromArgb(255, 225, 220, 230);
+            DrawText(prefix + label, x, rowY, 0.27f, color);
         }
+
+        DrawText("STAZ  /  BUILD 02", x, y + 82 + _items.Length * 23, 0.20f,
+            Color.FromArgb(255, 160, 145, 175));
     }
 
     private void DrawText(string value, int x, int y, float scale, Color color)
