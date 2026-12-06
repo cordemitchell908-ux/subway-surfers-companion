@@ -11,6 +11,7 @@ main{max-width:920px;margin:36px auto;padding:0 18px}.hero{padding:26px;border:1
 .kicker{color:var(--cyan);font-weight:800;letter-spacing:.16em;font-size:12px}.hero h1{margin:8px 0;font-size:clamp(28px,5vw,42px);line-height:1.08}.hero p{color:var(--muted);max-width:700px;margin-bottom:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}.card{background:#11182b;border:1px solid var(--line);border-radius:16px;padding:18px}.card h2{font-size:17px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.btn{display:inline-block;border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(90deg,#35cde9,#9c79ff);color:#07101e;font-weight:800;cursor:pointer;margin:6px 6px 0 0}.btn.secondary{background:#263653;color:var(--text);border:1px solid #405174}.btn:disabled{opacity:.45;cursor:not-allowed}input[type=file]{max-width:100%;margin:8px 0;color:var(--muted)}.status{padding:12px;border-radius:10px;background:#0b1223;border:1px solid var(--line);margin-top:12px;color:var(--muted);overflow-wrap:anywhere}.status.good{color:var(--good)}.status.warn{color:var(--warn)}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;background:#080d19;border:1px solid var(--line);padding:12px;border-radius:10px;color:#cfe4ff;font-size:12px}
 label{display:block;margin:9px 0 4px;color:var(--muted);font-size:13px}input[type=number]{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:#080d19;color:var(--text)}.field{margin:10px 0}.notice{border-left:3px solid var(--warn);padding:10px 13px;background:#201a13;color:#f4d9a8;border-radius:6px;font-size:13px;margin-top:14px}
+.ad-slot{margin:16px 0;min-height:90px;border:1px dashed #405174;border-radius:12px;background:#0b1223;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;color:var(--muted)}.ad-slot strong{font-size:11px;letter-spacing:.14em;color:#8292b4}.ad-slot span{font-size:12px;margin-top:4px}
 footer{color:var(--muted);font-size:12px;text-align:center;margin:20px}
 </style>
 </head>
@@ -21,6 +22,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:20px}
 <h1>SUBWAY SURFERS<br>Save Companion</h1>
 <p>Back up a save file and inspect whether it is a readable JSON or text format. This tool runs locally in your browser and does not connect to, inject into, or modify the running game.</p>
 </section>
+<div class="ad-slot" aria-label="Advertisement placement"><strong>ADVERTISEMENT</strong><span>Ad space reserved. Ads are not active yet.</span></div>
 <div class="grid">
 <section class="card">
 <h2>1. Choose your save file</h2>
@@ -45,6 +47,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:20px}
 <h2>File preview</h2>
 <pre id="preview">Your file preview will appear here after inspection.</pre>
 </section>
+<div class="ad-slot" aria-label="Advertisement placement"><strong>ADVERTISEMENT</strong><span>Ad space reserved. Ads are not active yet.</span></div>
 <footer>Local-only companion • No sign-in • No network requests</footer>
 </main>
 <script>
