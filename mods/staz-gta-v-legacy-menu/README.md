@@ -38,9 +38,10 @@ The cash option sets the active protagonist's Story Mode cash to the maximum val
 6. Start Story Mode and press **F5**.
 
 ## Contact
-Want to ask a question or talk about STAZ? Find me on Discord:
+Want to ask a question or talk about STAZ? Find me here:
 
-**Discord: `@zxxscar`**
+- **Discord:** `@zxxscar`
+- **YouTube:** [@Killuaxu](https://www.youtube.com/@Killuaxu)
 
 For your safety, keep conversations about the mod public when possible and don't share passwords, personal details, or private account information.
 
