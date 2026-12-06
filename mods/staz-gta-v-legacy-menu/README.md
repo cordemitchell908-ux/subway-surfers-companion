@@ -1,28 +1,31 @@
 # STAZ: Make Los Santos Feel Alive
 
-**STAZ is a GTA V Legacy Story Mode mod menu focused on more believable NPC behavior and a more immersive game world.** The goal is to make the game world feel less scripted through natural ambient reactions and useful single-player customization.
+**STAZ is a GTA V Legacy Story Mode menu focused on a more responsive world, useful single-player options, and a recognizable purple-and-black interface.**
 
-> **Platform:** GTA V Legacy on Windows PC · **Mode:** Single-player Story Mode only · **Status:** Early source release
+> **Platform:** GTA V Legacy on Windows PC · **Mode:** Single-player Story Mode only · **Status:** Expanded source build, not yet runtime-tested
 
-## What's working in this source version
+## Features in the current source
 
-| Menu section | Current implementation |
+| Section | Included |
 | --- | --- |
 | Player | Invincibility, super jump, sprint boost |
 | Money | Set the active Story Mode protagonist's cash to the maximum supported integer value |
-| Vehicles | Spawn Comet, Sultan, Banshee, Buffalo, or Elegy; custom purple/black colors; STAZ plate; repair/clean; vehicle invincibility |
+| Vehicles | Spawn Comet, Sultan, Banshee, Buffalo, or Elegy; purple/black custom colors; STAZ plate; repair/clean; vehicle invincibility |
 | World | Cycle weather presets; set noon or midnight |
-| NPCs | Basic nearby pedestrian flee reaction, up to 12 pedestrians per activation with a cooldown |
+| NPC reactions | Manual nearby crowd flee reaction; optional flee response when the player fires; one frightened ambient voice cue per reaction |
+| Presentation | Purple/black menu panel, highlighted selection row, toggle states, optional subtle camera feedback while firing |
 
-**Money note:** The new option sets the active protagonist's Story Mode cash to the maximum value supported by the game's integer stat. It is a one-time set action, not a continuously enforced infinite-money mode. ScriptHookVDotNet's `Player.Money` property supports Michael, Franklin, and Trevor.
+### NPC behavior
+- **Crowd flee reaction:** sends up to 12 nearby ambient pedestrians fleeing for a short period.
+- **Panic on gunfire:** optional automatic nearby-pedestrian flee response, with a cooldown to prevent constant retriggering.
+- **Voice cue:** one ambient frightened speech cue is played per crowd reaction to avoid overlapping a crowd full of voices.
+- These are non-graphic game-world reactions. No blood or injury effects are included.
 
-## STAZ direction
+### Camera feedback
+The optional camera setting adds a very subtle, rate-limited gameplay camera shake while the player fires. It is a cosmetic in-game effect, not a real-world weapon guide. Turn it off in the menu if you prefer a steady camera.
 
-The project aims to expand ambient NPC realism with more varied, non-graphic reactions and crowd behavior. Additional NPC voice reactions and recovery animations are future ideas, not current features.
-
-## Planned work
-
-The following are **not implemented or verified** in this source version: expanded NPC voice reactions, additional reaction and recovery animations, and broader presentation improvements. This README describes the current code accurately and does not promise unfinished features.
+### Money note
+The cash option sets the active protagonist's Story Mode cash to the maximum value supported by the game's integer stat. It is a one-time set action, not a continuously enforced infinite-money mode. It does not affect GTA Online.
 
 ## Controls
 - **F5**: Open/close menu
@@ -44,8 +47,8 @@ The following are **not implemented or verified** in this source version: expand
 - ScriptHookVDotNet v3 runtime and matching loader/DLL set
 - .NET Framework 4.8 or later and supported Microsoft Visual C++ runtime
 
-## Project status
-This repository contains the C# source and installation notes. The source has not been compiled or launched in GTA V in this environment, so in-game compatibility is not yet verified. No third-party loader binaries are included.
+## Verification status
+This repository contains source code and installation notes. The updated source has **not** been compiled or launched in GTA V in this environment, so API compatibility and in-game behavior still need verification on a GTA V Legacy installation. In particular, native speech and camera feedback can vary with game/runtime versions. No third-party loader binaries are included.
 
 ## Official documentation
 - [ScriptHookVDotNet user guides](https://github.com/scripthookvdotnet/scripthookvdotnet/wiki/User-Guides)
