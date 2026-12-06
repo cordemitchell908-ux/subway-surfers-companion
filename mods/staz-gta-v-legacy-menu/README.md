@@ -42,6 +42,7 @@ Want to ask a question or talk about STAZ? Find me here:
 
 - **Discord:** `@zxxscar`
 - **YouTube:** [@Killuaxu](https://www.youtube.com/@Killuaxu)
+- **Instagram:** [@zxxcorde](https://www.instagram.com/zxxcorde/)
 
 For your safety, keep conversations about the mod public when possible and don't share passwords, personal details, or private account information.
 
