@@ -8,7 +8,7 @@
 
 | Section | Included |
 | --- | --- |
-| Player | Invincibility, super jump, sprint boost |
+| Player | Invincibility, super jump, sprint boost, restore health and armor, clear wanted level |
 | Money | Set the active Story Mode protagonist's cash to the maximum supported integer value |
 | Vehicles | Spawn Comet, Sultan, Banshee, Buffalo, or Elegy; purple/black custom colors; STAZ plate; repair/clean; vehicle invincibility |
 | World | Cycle weather presets; set noon or midnight |
@@ -28,6 +28,8 @@ The cash option sets the active protagonist's Story Mode cash to the maximum val
 - **Up/Down**: Navigate
 - **Enter**: Activate selected item
 - **Backspace**: Close menu
+
+The player section also includes instant health/armor restoration and a Story Mode wanted-level clear option.
 
 ## Installation
 1. Back up your GTA V Legacy game folder and existing mods.
