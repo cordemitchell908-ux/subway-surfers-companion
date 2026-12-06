@@ -1,0 +1,48 @@
+name: Build STAZ Legacy Menu
+
+on:
+  push:
+    paths:
+      - "mods/staz-gta-v-legacy-menu/**"
+      - ".github/workflows/build-staz-menu.yml"
+  pull_request:
+    paths:
+      - "mods/staz-gta-v-legacy-menu/**"
+      - ".github/workflows/build-staz-menu.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: mods/staz-gta-v-legacy-menu
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore and compile
+        run: dotnet build StazLegacyMenu.csproj --configuration Release
+
+      - name: Assemble install package
+        shell: pwsh
+        run: |
+          $package = Join-Path $env:RUNNER_TEMP "STAZ"
+          New-Item -ItemType Directory -Force -Path (Join-Path $package "scripts") | Out-Null
+          Copy-Item "bin/Release/StazLegacyMenu.dll" (Join-Path $package "scripts/")
+          Copy-Item "README.md" $package
+          Copy-Item "INSTALL-STAZ.ps1" $package
+          Compress-Archive -Path "$package/*" -DestinationPath (Join-Path $env:GITHUB_WORKSPACE "STAZ-Legacy-Menu.zip") -Force
+
+      - name: Upload install package
+        uses: actions/upload-artifact@v4
+        with:
+          name: STAZ-Legacy-Menu
+          path: STAZ-Legacy-Menu.zip
+          if-no-files-found: error
+          retention-days: 30
