@@ -325,9 +325,9 @@ public sealed class StazLegacyMenu : Script
         int y = 72;
 
         // Dark panel and purple selection stripe give the menu a consistent STAZ identity.
-        Function.Call(Hash.DRAW_RECT, 0.205f, 0.505f, 0.385f, 0.635f, 17, 13, 25, 225);
-        Function.Call(Hash.DRAW_RECT, 0.014f, 0.505f, 0.006f, 0.635f, 150, 65, 220, 255);
-        Function.Call(Hash.DRAW_RECT, 0.205f, 0.174f, 0.385f, 0.0025f, 150, 65, 220, 255);
+        Function.Call(Hash.DRAW_RECT, 0.205f, 0.390f, 0.385f, 0.690f, 17, 13, 25, 225);
+        Function.Call(Hash.DRAW_RECT, 0.014f, 0.390f, 0.006f, 0.690f, 150, 65, 220, 255);
+        Function.Call(Hash.DRAW_RECT, 0.205f, 0.180f, 0.385f, 0.0025f, 150, 65, 220, 255);
 
         DrawText("STAZ  //  STORY MODE", x, y, 0.48f, Color.FromArgb(255, 205, 155, 255));
         DrawText("LEGACY  •  SINGLE PLAYER", x, y + 25, 0.22f, Color.FromArgb(255, 175, 165, 185));
@@ -337,7 +337,7 @@ public sealed class StazLegacyMenu : Script
         for (int i = 0; i < _items.Length; i++)
         {
             int rowY = y + 82 + i * 23;
-            float normalizedY = 0.235f + i * 0.0265f;
+            float normalizedY = (rowY + 9.0f) / 720.0f;
             if (i == _selected)
                 Function.Call(Hash.DRAW_RECT, 0.205f, normalizedY, 0.365f, 0.025f, 74, 35, 100, 225);
 
