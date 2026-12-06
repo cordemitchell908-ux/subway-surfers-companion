@@ -338,7 +338,7 @@ public sealed class StazLegacyMenu : Script
             DrawText(prefix + label, x, rowY, 0.27f, color);
         }
 
-        DrawText("STAZ  /  BUILD 03", x, y + 82 + _items.Length * 23, 0.20f,
+        DrawText("STAZ  /  BUILD 04", x, y + 82 + _items.Length * 23, 0.20f,
             Color.FromArgb(255, 160, 145, 175));
     }
 
