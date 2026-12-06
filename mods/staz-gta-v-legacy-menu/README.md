@@ -16,7 +16,7 @@ A ScriptHookVDotNet v3 source script for GTA V Legacy on Windows PC. Story Mode 
 - Current vehicle invincibility
 - Cycle weather presets
 - Set noon or midnight
-- Nearby ambient NPC flee reaction, capped at 12 pedestrians with a cooldown
+- **Realism-oriented, non-graphic NPC reactions:** nearby ambient pedestrians flee when startled, with a 12-pedestrian cap and cooldown. This version does not include blood or wound effects.
 
 ## Install
 1. Back up your GTA V Legacy game folder and existing mods.
