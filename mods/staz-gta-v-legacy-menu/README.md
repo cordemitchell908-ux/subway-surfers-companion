@@ -2,7 +2,7 @@
 
 **STAZ is a GTA V Legacy Story Mode menu focused on a more responsive world, useful single-player options, and a recognizable purple-and-black interface.**
 
-> **Platform:** GTA V Legacy on Windows PC · **Mode:** Single-player Story Mode only · **Status:** Source and automated build pipeline added; in-game testing still required
+> **Platform:** GTA V Legacy on Windows PC · **Mode:** Single-player Story Mode only · **Status:** Source installer package configured; in-game testing still required
 
 ## Features in the current source
 
@@ -33,7 +33,7 @@ The player section also includes instant health/armor restoration and a Story Mo
 
 ## Install
 
-The menu is supplied as a ScriptHookVDotNet v3 source script, so a separate DLL build is not required for this install route.
+The menu is supplied as a ScriptHookVDotNet v3 source script (`.3.cs`). The package workflow bundles that script with the installer and instructions; it does not claim a compiled DLL.
 
 1. Back up your GTA V Legacy folder and existing mods.
 2. Install compatible Script Hook V and ScriptHookVDotNet v3 using their official instructions.
@@ -42,7 +42,7 @@ The menu is supplied as a ScriptHookVDotNet v3 source script, so a separate DLL 
 5. Run `INSTALL-STAZ.ps1` and enter the GTA V Legacy folder containing `GTA5.exe`.
 6. Start Story Mode and press **F5**.
 
-The installer copies only `StazLegacyMenu.3.cs` into the game's `scripts` folder. It does not bundle third-party loader files. The optional .NET project and GitHub build workflow are retained for producing a DLL, but a successful DLL build has not yet been verified.
+The installer copies only `StazLegacyMenu.3.cs` into the game's `scripts` folder. It does not bundle third-party loader files. The optional .NET project is retained for developers who want to compile a DLL separately. The downloadable source package does not require that project.
 
 ## Contact
 Want to ask a question or talk about STAZ? Find me here:
@@ -60,7 +60,7 @@ For your safety, keep conversations about the mod public when possible and don't
 - .NET Framework 4.8 or later and supported Microsoft Visual C++ runtime
 
 ## Verification status
-This repository contains source code, a .NET Framework 4.8 project, a Windows build workflow, and an install helper. The build workflow must complete successfully before a compiled artifact is available. In-game behavior still needs verification on a GTA V Legacy installation. Native ambient speech and the vehicle customization properties should be checked against the installed ScriptHookVDotNet/game build. No third-party loader binaries are included.
+The package workflow checks that the source script, installer, and README exist, then bundles them into a ZIP artifact. This is packaging validation, not a C# compilation or an in-game test. The `.3.cs` source is intended for ScriptHookVDotNet v3 runtime loading. In-game behavior still needs verification on a GTA V Legacy installation. No third-party loader binaries are included.
 
 ## Official documentation
 - [ScriptHookVDotNet user guides](https://github.com/scripthookvdotnet/scripthookvdotnet/wiki/User-Guides)
