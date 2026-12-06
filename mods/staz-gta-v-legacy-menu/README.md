@@ -37,6 +37,13 @@ The cash option sets the active protagonist's Story Mode cash to the maximum val
 5. Copy `StazLegacyMenu.3.cs` into the `scripts` folder.
 6. Start Story Mode and press **F5**.
 
+## Contact
+Want to ask a question or talk about STAZ? Find me on Discord:
+
+**Discord: `@zxxscar`**
+
+For your safety, keep conversations about the mod public when possible and don't share passwords, personal details, or private account information.
+
 ## Requirements
 - GTA V Legacy on Windows PC
 - Script Hook V
