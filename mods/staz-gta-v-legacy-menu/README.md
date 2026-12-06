@@ -56,7 +56,7 @@ For your safety, keep conversations about the mod public when possible and don't
 ## Requirements
 - GTA V Legacy on Windows PC
 - Script Hook V
-- ScriptHookVDotNet v3 runtime and matching loader/DLL set
+- Latest compatible ScriptHookVDotNet v3 runtime and matching loader/DLL set (use the latest v3.7.0 nightly for current GTA V builds; stable v3.6.0 is incompatible with game builds 1.0.3258.0 and later)
 - .NET Framework 4.8 or later and supported Microsoft Visual C++ runtime
 
 ## Verification status
@@ -64,5 +64,6 @@ The package workflow checks that the source script, installer, and README exist,
 
 ## Official documentation
 - [ScriptHookVDotNet user guides](https://github.com/scripthookvdotnet/scripthookvdotnet/wiki/User-Guides)
+- [ScriptHookVDotNet nightly releases](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases)
 - [ScriptHookVDotNet getting started](https://github.com/scripthookvdotnet/scripthookvdotnet/wiki/Getting-Started)
 
