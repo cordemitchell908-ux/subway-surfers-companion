@@ -65,6 +65,37 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:20px}
 </section>
 </main>
 <script>
+const GA_MEASUREMENT_ID = 'G-WNX9GGSFCJ';
+let analyticsEnabled = localStorage.getItem('analytics-consent') === 'granted';
+function loadAnalytics(){
+  if(window.gtag || !analyticsEnabled) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){window.dataLayer.push(arguments);};
+  window.gtag('js', new Date());
+  window.gtag('config', GA_MEASUREMENT_ID);
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
+  document.head.appendChild(tag);
+}
+function trackUse(eventName){
+  if(analyticsEnabled && window.gtag) window.gtag('event', eventName);
+}
+const consentBox = document.getElementById('analyticsConsent');
+if(!localStorage.getItem('analytics-consent')) consentBox.hidden = false;
+document.getElementById('allowAnalytics').addEventListener('click',()=>{
+  localStorage.setItem('analytics-consent','granted');
+  analyticsEnabled = true;
+  consentBox.hidden = true;
+  loadAnalytics();
+});
+document.getElementById('denyAnalytics').addEventListener('click',()=>{
+  localStorage.setItem('analytics-consent','denied');
+  analyticsEnabled = false;
+  consentBox.hidden = true;
+});
+if(analyticsEnabled) loadAnalytics();
+
 const fileInput=document.getElementById('file');
 const info=document.getElementById('fileInfo');
 const inspectStatus=document.getElementById('inspectStatus');
@@ -89,7 +120,8 @@ backup.addEventListener('click',()=>{
 });
 inspect.addEventListener('click',async()=>{
  if(!selected)return;
- trackUse('save_file_inspected');\n const buf=await selected.arrayBuffer();
+ trackUse('save_file_inspected');
+ const buf=await selected.arrayBuffer();
  const bytes=new Uint8Array(buf);
  let printable=0;
  for(const b of bytes.slice(0,Math.min(bytes.length,4096))) if(b===9||b===10||b===13||(b>=32&&b<=126)) printable++;
