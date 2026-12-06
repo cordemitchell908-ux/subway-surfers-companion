@@ -343,14 +343,14 @@ public sealed class StazLegacyMenu : Script
     private void DrawText(string value, int x, int y, float scale, Color color)
     {
         TextElement element = new TextElement(value, new Point(x, y), scale,
-            color, GTA.UI.Font.ChaletLondon, Alignment.Left);
+            color, GTA.UI.GTA.UI.Font.ChaletLondon, Alignment.Left);
         element.Outline = true;
         element.Draw();
     }
 
     private void Notify(string message)
     {
-        GTA.UI.Screen.ShowSubtitle("~p~STAZ MENU~s~  " + message, 2500);
+        GTA.UI.GTA.UI.Screen.ShowSubtitle("~p~STAZ MENU~s~  " + message, 2500);
     }
 
     private string State(bool enabled)
