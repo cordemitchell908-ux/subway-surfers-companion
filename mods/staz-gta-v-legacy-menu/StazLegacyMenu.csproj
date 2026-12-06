@@ -17,7 +17,4 @@
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Compile Include="StazLegacyMenu.3.cs" />
-  </ItemGroup>
 </Project>
