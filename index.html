@@ -14,6 +14,13 @@ label{display:block;margin:9px 0 4px;color:var(--muted);font-size:13px}input[typ
 .ad-slot{margin:16px 0;min-height:90px;border:1px dashed #405174;border-radius:12px;background:#0b1223;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;color:var(--muted)}.ad-slot strong{font-size:11px;letter-spacing:.14em;color:#8292b4}.ad-slot span{font-size:12px;margin-top:4px}
 footer{color:var(--muted);font-size:12px;text-align:center;margin:20px}
 </style>
+
+<style>
+#analyticsConsent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:760px;margin:auto;padding:16px;background:#141b31;border:1px solid #405174;border-radius:14px;box-shadow:0 12px 40px #000a}
+#analyticsConsent p{margin:6px 0 12px;color:#c5d0e8;font-size:13px}
+#analyticsConsent button{border:0;border-radius:8px;padding:9px 13px;margin:4px 8px 0 0;font-weight:700;cursor:pointer}
+#allowAnalytics{background:#43e5ff;color:#07101e}#denyAnalytics{background:#263653;color:#eef3ff;border:1px solid #405174!important}
+</style>
 </head>
 <body>
 <main>
@@ -48,7 +55,14 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:20px}
 <pre id="preview">Your file preview will appear here after inspection.</pre>
 </section>
 <div class="ad-slot" aria-label="Advertisement placement"><strong>ADVERTISEMENT</strong><span>Ad space reserved. Ads are not active yet.</span></div>
-<footer>Local-only companion • No sign-in • No network requests</footer>
+<footer>Save files stay in your browser. Optional analytics only runs if you consent. • <a href="privacy.html" style="color:#43e5ff">Privacy</a></footer>
+
+<section id="analyticsConsent" role="dialog" aria-label="Analytics choice" hidden>
+  <strong>Help improve this website?</strong>
+  <p>With your permission, Google Analytics measures visits and general tool-use events. It does not receive the save-file contents or file name. You can choose not to allow analytics. <a href="privacy.html" style="color:#43e5ff">Privacy details</a>.</p>
+  <button id="allowAnalytics" type="button">Allow analytics</button>
+  <button id="denyAnalytics" type="button">No thanks</button>
+</section>
 </main>
 <script>
 const fileInput=document.getElementById('file');
@@ -63,7 +77,7 @@ fileInput.addEventListener('change',()=>{
  backup.disabled=inspect.disabled=!selected;
  preview.textContent='Your file preview will appear here after inspection.';
  inspectStatus.textContent='Waiting for inspection.';
- if(selected){info.textContent=`Selected: ${selected.name} • ${selected.size.toLocaleString()} bytes`;}
+ if(selected){info.textContent=`Selected: ${selected.name} • ${selected.size.toLocaleString()} bytes`;trackUse('save_file_selected');}
  else info.textContent='No file selected.';
 });
 backup.addEventListener('click',()=>{
@@ -71,11 +85,11 @@ backup.addEventListener('click',()=>{
  const url=URL.createObjectURL(selected),a=document.createElement('a');
  a.href=url;a.download=selected.name+'.backup';a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
- info.textContent='Backup download started. Keep this copy somewhere safe.';
+ info.textContent='Backup download started. Keep this copy somewhere safe.';trackUse('backup_download');
 });
 inspect.addEventListener('click',async()=>{
  if(!selected)return;
- const buf=await selected.arrayBuffer();
+ trackUse('save_file_inspected');\n const buf=await selected.arrayBuffer();
  const bytes=new Uint8Array(buf);
  let printable=0;
  for(const b of bytes.slice(0,Math.min(bytes.length,4096))) if(b===9||b===10||b===13||(b>=32&&b<=126)) printable++;
